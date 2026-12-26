@@ -58,6 +58,12 @@ a {
     color: inherit;
     transition: all 0.2s ease;
 }
+/* Links inside body text */
+.text-link {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: underline;
+}
 
 /* Remove default list bullets */
 ul {
