@@ -430,6 +430,14 @@ button:focus,
     color: #ccc;
 }
 
+/* Photo or screenshot filling the visual box */
+.value-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
 /* News section layout */
 #news {
     background-color: var(--bg-secondary);
