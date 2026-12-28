@@ -26,8 +26,9 @@
                 <li class="dropdown">
                     <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">Research</button>
                     <ul class="dropdown-menu" role="menu">
+                        <li role="none"><a href="projects.html" role="menuitem">Projects</a></li>
                         <li role="none"><a href="publications.html" role="menuitem">Publications</a></li>
-                        <li role="none"><a href="projects.html" role="menuitem">Current Projects</a></li>
+                        <li role="none"><a href="resources.html" role="menuitem">Resources</a></li>
                     </ul>
                 </li>
                 <li><span class="active" aria-current="page">Contact Us</span></li>
@@ -39,27 +40,42 @@
         <section id="intro">
             <div class="container">
                 <h1 class="section-title">Get In Touch</h1>
-                <p>Interested in collaborating, joining the lab, or learning more about our work? We'd love to hear from you.</p>
+                <p>We’d love to hear from you. Email Yasmine Elglaly at <a href="mailto:elglaly@wwu.edu" class="text-link">elglaly@wwu.edu</a>.</p>
             </div>
         </section>
 
         <section id="contact-content">
             <div class="container">
-                <div class="mv-card">
-                    <div class="contact-icon">
-                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                <div class="mv-card contact-card contact-invite">
+                    <h2>Want to Work on Accessibility with Us?</h2>
+                    <p>Some of what you think you know about disability and technology will be challenged here. That’s the hard part, and it’s also the best part. You’ll learn from researchers and users whose lives may look nothing like yours, and you’ll work on a real problem that matters. Stay long enough, and you could publish a paper or present at a top conference.</p>
+                    <p>You don’t need to be a programmer. We also need people who can interview, write, or design games, as well as people who know machine learning.</p>
+                    <p>We meet every week, and distributed teams meet online. We do our best to meet deadlines, but your well-being and mental health come first.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="mv-card contact-card">
+                        <h2>Students: Join the Lab</h2>
+                        <p>Please include the following in your email:</p>
+                        <ul>
+                            <li>Tell us a bit about yourself.</li>
+                            <li>Why do you want to join the KIND Lab?</li>
+                            <li>Which quarter do you want to start?</li>
+                            <li>How much time can you commit to the lab each week?</li>
+                        </ul>
+                        <a href="mailto:elglaly@wwu.edu?subject=Joining%20the%20KIND%20Lab&amp;body=Tell%20us%20a%20bit%20about%20yourself.%0D%0A%0D%0A%0D%0AWhy%20do%20you%20want%20to%20join%20the%20KIND%20Lab%3F%0D%0A%0D%0A%0D%0AWhich%20quarter%20do%20you%20want%20to%20start%3F%0D%0A%0D%0A%0D%0AHow%20much%20time%20can%20you%20commit%20to%20the%20lab%20each%20week%3F%0D%0A" class="pub-btn pub-btn-wide">Email about joining</a>
                     </div>
 
-                    <h2>Contact Form</h2>
-
-                    <p class="contact-description">
-                        Fill out our contact form and we'll get back to you as soon as possible.
-                    </p>
-
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSeeNY0OuGuIZ03umeLKqzEnOFxo3G6-PWcaqZkM4FdQKTQdTw/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" class="pub-btn pub-btn-wide">
-                        Open Contact Form
-                        <span class="sr-only">(opens in new tab)</span>
-                    </a>
+                    <div class="mv-card contact-card">
+                        <h2>Everyone Else: Say Hello</h2>
+                        <p>You are welcome to:</p>
+                        <ul>
+                            <li>Share feedback or thoughts about any of our work.</li>
+                            <li>Volunteer to give a talk to the lab.</li>
+                            <li>Suggest a way to work together.</li>
+                        </ul>
+                        <a href="mailto:elglaly@wwu.edu?subject=KIND%20Lab%20website" class="pub-btn pub-btn-wide">Email us</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -154,8 +170,14 @@
             }
 
             // Toggle on click - open and focus first item
+            let hovering = false;
+            dropdown.classList.add('js-menu');
+
             toggle.addEventListener('click', function() {
                 const expanded = toggle.getAttribute('aria-expanded') === 'true';
+                if (expanded && hovering) {
+                    return; // The mouse already opened the menu
+                }
                 if (expanded) {
                     closeMenu();
                 } else {
@@ -171,13 +193,36 @@
                 }
             });
 
-            // Update aria-expanded on mouse enter/leave
-            dropdown.addEventListener('mouseenter', function() {
-                toggle.setAttribute('aria-expanded', 'true');
+            // Open and close with the mouse
+            dropdown.addEventListener('pointerenter', function(e) {
+                if (e.pointerType === 'mouse') {
+                    hovering = true;
+                    toggle.setAttribute('aria-expanded', 'true');
+                }
             });
 
-            dropdown.addEventListener('mouseleave', function() {
-                toggle.setAttribute('aria-expanded', 'false');
+            dropdown.addEventListener('pointerleave', function(e) {
+                if (e.pointerType === 'mouse') {
+                    hovering = false;
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Close when keyboard focus leaves the menu
+            dropdown.addEventListener('focusout', function(e) {
+                if (!hovering && e.relatedTarget && !dropdown.contains(e.relatedTarget)) {
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Escape closes the menu, however it was opened
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+                    if (menu.contains(document.activeElement)) {
+                        toggle.focus();
+                    }
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
             });
 
             // Keyboard navigation within menu
@@ -202,9 +247,6 @@
                     case 'End':
                         e.preventDefault();
                         menuItems[menuItems.length - 1].focus();
-                        break;
-                    case 'Escape':
-                        closeMenu();
                         break;
                     case 'Tab':
                         toggle.setAttribute('aria-expanded', 'false');
