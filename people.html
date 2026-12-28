@@ -27,8 +27,9 @@
                 <li class="dropdown">
                     <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">Research</button>
                     <ul class="dropdown-menu" role="menu">
+                        <li role="none"><a href="projects.html" role="menuitem">Projects</a></li>
                         <li role="none"><a href="publications.html" role="menuitem">Publications</a></li>
-                        <li role="none"><a href="projects.html" role="menuitem">Current Projects</a></li>
+                        <li role="none"><a href="resources.html" role="menuitem">Resources</a></li>
                     </ul>
                 </li>
                 <li><a href="contact.html">Contact Us</a></li>
@@ -60,7 +61,7 @@
                     <div class="profile-contact">
                         <p><a href="mailto:elglaly@wwu.edu">elglaly@wwu.edu</a></p>
                         <p>1 360-650-3797</p>
-                        <p>Kaiser Borsari Hall 421C</p>
+                        <p>CF 483</p>
                         <p>516 High Street</p>
                         <p>Bellingham, Washington 98225</p>
                         <div class="social-icons">
@@ -558,8 +559,14 @@
             }
 
             // Toggle on click - open and focus first item
+            let hovering = false;
+            dropdown.classList.add('js-menu');
+
             toggle.addEventListener('click', function() {
                 const expanded = toggle.getAttribute('aria-expanded') === 'true';
+                if (expanded && hovering) {
+                    return; // The mouse already opened the menu
+                }
                 if (expanded) {
                     closeMenu();
                 } else {
@@ -575,13 +582,36 @@
                 }
             });
 
-            // Update aria-expanded on mouse enter/leave
-            dropdown.addEventListener('mouseenter', function() {
-                toggle.setAttribute('aria-expanded', 'true');
+            // Open and close with the mouse
+            dropdown.addEventListener('pointerenter', function(e) {
+                if (e.pointerType === 'mouse') {
+                    hovering = true;
+                    toggle.setAttribute('aria-expanded', 'true');
+                }
             });
 
-            dropdown.addEventListener('mouseleave', function() {
-                toggle.setAttribute('aria-expanded', 'false');
+            dropdown.addEventListener('pointerleave', function(e) {
+                if (e.pointerType === 'mouse') {
+                    hovering = false;
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Close when keyboard focus leaves the menu
+            dropdown.addEventListener('focusout', function(e) {
+                if (!hovering && e.relatedTarget && !dropdown.contains(e.relatedTarget)) {
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Escape closes the menu, however it was opened
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+                    if (menu.contains(document.activeElement)) {
+                        toggle.focus();
+                    }
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
             });
 
             // Keyboard navigation within menu
@@ -606,9 +636,6 @@
                     case 'End':
                         e.preventDefault();
                         menuItems[menuItems.length - 1].focus();
-                        break;
-                    case 'Escape':
-                        closeMenu();
                         break;
                     case 'Tab':
                         toggle.setAttribute('aria-expanded', 'false');
