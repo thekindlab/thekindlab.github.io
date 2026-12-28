@@ -1084,6 +1084,7 @@ footer {
     scroll-margin-top: 200px;
 }
 
+.featured-project[hidden],
 .project-card[hidden],
 .filter-bar[hidden] {
     display: none;
@@ -1208,6 +1209,152 @@ footer {
     gap: 6px 18px;
     margin-top: auto;
     padding-top: 16px;
+}
+
+/* Screenshots of prototypes on project pages */
+.prototype-figures {
+    display: grid;
+    gap: 24px;
+    margin: 24px 0;
+}
+
+.prototype-figures.three {
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+
+.prototype-figures.phones {
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 300px));
+}
+
+.prototype-figures figure {
+    margin: 0;
+}
+
+.prototype-figures img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border-medium);
+    border-radius: 10px;
+}
+
+.prototype-figures.phones img {
+    border: none;
+}
+
+.prototype-figures figcaption {
+    margin-top: 8px;
+    font-size: 0.95rem;
+}
+
+/* The two main projects: wide color panels above the project cards */
+.featured-projects {
+    display: grid;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.featured-project {
+    display: flex;
+    align-items: center;
+    border-radius: 20px;
+    overflow: hidden;
+    scroll-margin-top: 200px;
+}
+
+.featured-project img {
+    flex: 1 1 48%;
+    min-width: 0;
+    width: 48%;
+    height: auto;
+}
+
+.featured-body {
+    flex: 1 1 52%;
+    padding: 40px;
+}
+
+.featured-project h2 {
+    font-size: 1.8rem;
+    line-height: 1.25;
+    margin-bottom: 14px;
+}
+
+.featured-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Panel colors match the background of each illustration */
+.featured-dark {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.featured-light {
+    background: #dfe8cf;
+    color: var(--text-color);
+    flex-direction: row-reverse;
+}
+
+.featured-light h2 {
+    color: var(--primary-color);
+}
+
+.featured-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+    margin-top: 24px;
+}
+
+.featured-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 6px;
+    background: var(--primary-color);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.featured-dark .featured-btn {
+    background: #fff;
+    color: var(--primary-color);
+}
+
+.featured-btn:hover {
+    text-decoration: underline;
+}
+
+.featured-link {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.featured-dark a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+    .featured-project,
+    .featured-light {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .featured-project img {
+        flex: none;
+        width: 100%;
+    }
+
+    .featured-body {
+        padding: 24px;
+    }
 }
 
 /* Completed projects, listed below the project cards */
