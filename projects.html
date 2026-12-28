@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Current Projects</title>
+    <title>Projects</title>
     <link rel="icon" type="image/png" href="images/kindLogos/favicon_32x32.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
@@ -26,8 +26,9 @@
                 <li class="dropdown">
                     <button class="dropdown-toggle active" aria-expanded="false" aria-haspopup="true">Research</button>
                     <ul class="dropdown-menu" role="menu">
+                        <li role="none"><span class="active" aria-current="page" role="menuitem" tabindex="0">Projects</span></li>
                         <li role="none"><a href="publications.html" role="menuitem">Publications</a></li>
-                        <li role="none"><span class="active" aria-current="page" role="menuitem" tabindex="0">Current Projects</span></li>
+                        <li role="none"><a href="resources.html" role="menuitem">Resources</a></li>
                     </ul>
                 </li>
                 <li><a href="contact.html">Contact Us</a></li>
@@ -38,10 +39,186 @@
     <main id="main-content" tabindex="-1">
         <section id="intro">
             <div class="container">
-                <h1 class="section-title">Current Projects</h1>
-                <p>Coming soon.</p>
+                <h1 class="section-title">Projects</h1>
+                <p>Looking for datasets, teaching materials, or prototypes? Go to our <a href="resources.html" class="text-link">resources</a>.</p>
             </div>
         </section>
+
+        <div class="container publications-list">
+            <p class="filter-label" id="filter-label" hidden>Filter projects by research area</p>
+            <div class="filter-bar" role="group" aria-labelledby="filter-label" hidden>
+                <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-btn" data-filter="teaching-accessibility" data-about="We study how computing students learn accessibility and what instructors need to teach it." aria-pressed="false">Teaching accessibility</button>
+                <button type="button" class="filter-btn" data-filter="software-practice" data-about="We investigate why software is still released with accessibility barriers, and what would change that." aria-pressed="false">Software practice</button>
+                <button type="button" class="filter-btn" data-filter="neurodivergence-autism" data-about="We design technology around the ways neurodivergent people communicate, learn, and show what they know." aria-pressed="false">Neurodivergence and autism</button>
+                <button type="button" class="filter-btn" data-filter="assistive-interaction" data-about="We design tools that let people interact and communicate in the ways that work for them." aria-pressed="false">Assistive interaction</button>
+            </div>
+            <p class="filter-status" role="status"></p>
+
+            <ul class="project-grid">
+                <li class="project-card" data-area="teaching-accessibility" id="teaching-accessibility">
+                    <img src="images/projects/art/accessibility-in-cs.svg" alt="" width="640" height="400">
+                    <div class="project-card-body">
+                        <p class="project-area">Teaching accessibility</p>
+                        <h2><a href="https://accessibilityeducation.github.io/index.html" target="_blank" rel="noopener noreferrer">Including Accessibility in CS<span class="sr-only"> (visit project site, opens in new tab)</span></a></h2>
+                        <p>Building accessibility into core computer science courses, one assignment at a time.</p>
+                        <ul class="project-tags" aria-label="Available for this project"><li class="news-badge">Teaching materials</li></ul>
+                        <span class="project-card-action" aria-hidden="true">Visit project site</span>
+                    </div>
+                </li>
+
+                <li class="project-card" data-area="teaching-accessibility">
+                    <img src="images/projects/art/challenging-ableism.svg" alt="" width="640" height="400">
+                    <div class="project-card-body">
+                        <p class="project-area">Teaching accessibility</p>
+                        <h2><a href="project-ableism-education.html">Challenging Ableism in Computing Education</a></h2>
+                        <p>Finding misconceptions about disability in accessibility courses, and teaching without them.</p>
+                        
+                        <span class="project-card-action" aria-hidden="true">View project</span>
+                    </div>
+                </li>
+
+                <li class="project-card" data-area="teaching-accessibility">
+                    <img src="images/projects/art/ai-fairness.svg" alt="" width="640" height="400">
+                    <div class="project-card-body">
+                        <p class="project-area">Teaching accessibility</p>
+                        <h2><a href="project-disability-fairness.html">Disability and Fairness in AI Courses</a></h2>
+                        <p>Teaching future AI developers to recognize and reduce disability bias.</p>
+                        <ul class="project-tags" aria-label="Available for this project"><li class="news-badge">Teaching materials</li></ul>
+                        <span class="project-card-action" aria-hidden="true">View project</span>
+                    </div>
+                </li>
+
+                <li class="project-card" data-area="software-practice" id="software-practice">
+                    <img src="images/projects/art/tech-workforce.svg" alt="" width="640" height="400">
+                    <div class="project-card-body">
+                        <p class="project-area">Software practice</p>
+                        <h2><a href="project-tech-workforce.html">Accessibility Skills in the Tech Workforce</a></h2>
+                        <p>Why software professionals struggle with accessibility, and whether employers ask for it.</p>
+                        
+                        <span class="project-card-action" aria-hidden="true">View project</span>
+                    </div>
+                </li>
+
+                <li class="project-card" data-area="software-practice">
+                    <img src="images/projects/art/guidelines-frameworks.svg" alt="" width="640" height="400">
+                    <div class="project-card-body">
+                        <p class="project-area">Software practice</p>
+                        <h2><a href="project-guidelines-frameworks.html">Accessibility in Guidelines and Frameworks</a></h2>
+                        <p>Testing how much help guidelines and web frameworks give to developers.</p>
+                        <ul class="project-tags" aria-label="Available for this project"><li class="news-badge">Guidelines</li><li class="news-badge">Code</li></ul>
+                        <span class="project-card-action" aria-hidden="true">View project</span>
+                    </div>
+                </li>
+
+                <li class="project-card" data-area="software-practice">
+                    <img src="images/projects/art/users-say.svg" alt="" width="640" height="400">
+                    <div class="project-card-body">
+                        <p class="project-area">Software practice</p>
+                        <h2><a href="project-learning-from-users.html">Learning from What Users Say</a></h2>
+                        <p>Using app reviews and online communities to understand accessibility.</p>
+                        <ul class="project-tags" aria-label="Available for this project"><li class="news-badge">Datasets</li></ul>
+                        <span class="project-card-action" aria-hidden="true">View project</span>
+                    </div>
+                </li>
+
+                <li class="project-card" data-area="software-practice">
+                    <img src="images/projects/art/alt-text-habit.svg" alt="" width="640" height="400">
+                    <div class="project-card-body">
+                        <p class="project-area">Software practice</p>
+                        <h2><a href="project-alt-text.html">Building an Alt Text Habit</a></h2>
+                        <p>Designing tools that help people remember to describe their images, and do it well.</p>
+                        <ul class="project-tags" aria-label="Available for this project"><li class="news-badge">Prototype</li><li class="news-badge">Code</li></ul>
+                        <span class="project-card-action" aria-hidden="true">View project</span>
+                    </div>
+                </li>
+
+                <li class="project-card" data-area="software-practice">
+                    <img src="images/projects/art/genai-accessibility.svg" alt="" width="640" height="400">
+                    <div class="project-card-body">
+                        <p class="project-area">Software practice</p>
+                        <h2><a href="project-genai-accessibility.html">Generative AI and Accessibility in Computing Education</a></h2>
+                        <p>Reviewing whether AI tools for computing students consider accessibility.</p>
+                        <ul class="project-tags" aria-label="Available for this project"><li class="news-badge">Dataset</li></ul>
+                        <span class="project-card-action" aria-hidden="true">View project</span>
+                    </div>
+                </li>
+
+                <li class="project-card" data-area="neurodivergence-autism" id="neurodivergence-autism">
+                    <img src="images/projects/art/autism-language.svg" alt="" width="640" height="400">
+                    <div class="project-card-body">
+                        <p class="project-area">Neurodivergence and autism</p>
+                        <h2><a href="https://doi.org/10.1145/3663547.3759742" target="_blank" rel="noopener noreferrer">Technology for Autistic Children’s Language and Play<span class="sr-only"> (read paper, opens in new tab)</span></a></h2>
+                        <p>A case study of how everyday technology can support one autistic child’s way of communicating.</p>
+                        
+                        <span class="project-card-action" aria-hidden="true">Read paper</span>
+                    </div>
+                </li>
+
+                <li class="project-card" data-area="neurodivergence-autism">
+                    <img src="images/projects/art/neurodivergent-students.svg" alt="" width="640" height="400">
+                    <div class="project-card-body">
+                        <p class="project-area">Neurodivergence and autism</p>
+                        <h2><a href="project-neurodivergent-students.html">Supporting Neurodivergent College Students</a></h2>
+                        <p>Rethinking assessments and course materials for students who learn differently.</p>
+                        <ul class="project-tags" aria-label="Available for this project"><li class="news-badge">Prototype</li></ul>
+                        <span class="project-card-action" aria-hidden="true">View project</span>
+                    </div>
+                </li>
+
+                <li class="project-card" data-area="neurodivergence-autism">
+                    <img src="images/projects/math-side-by-side.png" alt="" width="1200" height="766">
+                    <div class="project-card-body">
+                        <p class="project-area">Neurodivergence and autism</p>
+                        <h2><a href="https://doi.org/10.1145/3441852.3476536" target="_blank" rel="noopener noreferrer">Active Math Learning for Students with Writing Disabilities<span class="sr-only"> (read paper, opens in new tab)</span></a></h2>
+                        <p>Technology that helps students work through math problems without the barrier of handwriting.</p>
+                        <ul class="project-tags" aria-label="Available for this project"><li class="news-badge">Prototype</li></ul>
+                        <span class="project-card-action" aria-hidden="true">Read paper</span>
+                    </div>
+                </li>
+
+                <li class="project-card" data-area="assistive-interaction" id="assistive-interaction">
+                    <img src="images/projects/art/video-editor.svg" alt="" width="640" height="400">
+                    <div class="project-card-body">
+                        <p class="project-area">Assistive interaction</p>
+                        <h2><a href="project-video-editor.html">An Accessible Video Editor</a></h2>
+                        <p>Editing video with a keyboard and a screen reader.</p>
+                        <ul class="project-tags" aria-label="Available for this project"><li class="news-badge">Prototype</li><li class="news-badge">Code</li></ul>
+                        <span class="project-card-action" aria-hidden="true">View project</span>
+                    </div>
+                </li>
+
+                <li class="project-card" data-area="assistive-interaction">
+                    <img src="images/projects/art/collaball.svg" alt="" width="640" height="400">
+                    <div class="project-card-body">
+                        <p class="project-area">Assistive interaction</p>
+                        <h2><a href="project-collaball.html">Accessible Learning for Deaf and Hearing Students</a></h2>
+                        <p>CollabAll and teaching strategies that let everyone join the conversation.</p>
+                        <ul class="project-tags" aria-label="Available for this project"><li class="news-badge">Prototype</li><li class="news-badge">Code</li></ul>
+                        <span class="project-card-action" aria-hidden="true">View project</span>
+                    </div>
+                </li>
+
+                <li class="project-card" data-area="assistive-interaction">
+                    <img src="images/projects/art/smart-wheelchair.svg" alt="" width="640" height="400">
+                    <div class="project-card-body">
+                        <p class="project-area">Assistive interaction</p>
+                        <h2><a href="https://doi.org/10.1109/SMC53654.2022.9945310" target="_blank" rel="noopener noreferrer">Hands-Free Smart Wheelchair<span class="sr-only"> (read paper, opens in new tab)</span></a></h2>
+                        <p>A framework for controlling a robotic wheelchair by voice or head movement.</p>
+                        
+                        <span class="project-card-action" aria-hidden="true">Read paper</span>
+                    </div>
+                </li>
+            </ul>
+
+            <section class="earlier-work" aria-labelledby="earlier-work">
+                <h2 class="year-heading" id="earlier-work">Earlier Work</h2>
+                <ul>
+                    <li><a href="https://doi.org/10.1145/3242969.3243003" class="text-link" target="_blank" rel="noopener noreferrer">TapTag: Social Media for Older Adults<span class="sr-only"> (read paper, opens in new tab)</span></a>: Tap once to learn what something does, and again to use it.</li>
+                    <li><a href="project-touch-reading.html" class="text-link">Reading by Touch and Sound</a>: A tablet that reads each word aloud as a blind reader touches it.</li>
+                </ul>
+            </section>
+        </div>
     </main>
 
     <footer>
@@ -133,8 +310,14 @@
             }
 
             // Toggle on click - open and focus first item
+            let hovering = false;
+            dropdown.classList.add('js-menu');
+
             toggle.addEventListener('click', function() {
                 const expanded = toggle.getAttribute('aria-expanded') === 'true';
+                if (expanded && hovering) {
+                    return; // The mouse already opened the menu
+                }
                 if (expanded) {
                     closeMenu();
                 } else {
@@ -150,13 +333,36 @@
                 }
             });
 
-            // Update aria-expanded on mouse enter/leave
-            dropdown.addEventListener('mouseenter', function() {
-                toggle.setAttribute('aria-expanded', 'true');
+            // Open and close with the mouse
+            dropdown.addEventListener('pointerenter', function(e) {
+                if (e.pointerType === 'mouse') {
+                    hovering = true;
+                    toggle.setAttribute('aria-expanded', 'true');
+                }
             });
 
-            dropdown.addEventListener('mouseleave', function() {
-                toggle.setAttribute('aria-expanded', 'false');
+            dropdown.addEventListener('pointerleave', function(e) {
+                if (e.pointerType === 'mouse') {
+                    hovering = false;
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Close when keyboard focus leaves the menu
+            dropdown.addEventListener('focusout', function(e) {
+                if (!hovering && e.relatedTarget && !dropdown.contains(e.relatedTarget)) {
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Escape closes the menu, however it was opened
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+                    if (menu.contains(document.activeElement)) {
+                        toggle.focus();
+                    }
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
             });
 
             // Keyboard navigation within menu
@@ -182,9 +388,6 @@
                         e.preventDefault();
                         menuItems[menuItems.length - 1].focus();
                         break;
-                    case 'Escape':
-                        closeMenu();
-                        break;
                     case 'Tab':
                         toggle.setAttribute('aria-expanded', 'false');
                         break;
@@ -200,6 +403,46 @@
                 }
             });
         });
+    });
+    </script>
+    <script>
+    // Project filters. Without JavaScript, every project is shown.
+    document.addEventListener('DOMContentLoaded', function() {
+        const bar = document.querySelector('.filter-bar');
+        const buttons = Array.from(bar.querySelectorAll('.filter-btn'));
+        const cards = Array.from(document.querySelectorAll('.project-card'));
+        const status = document.querySelector('.filter-status');
+        const earlier = document.querySelector('.earlier-work');
+
+        function apply(filter) {
+            const active = buttons.find(function(b) { return b.dataset.filter === filter; }) || buttons[0];
+            let count = 0;
+            buttons.forEach(function(b) { b.setAttribute('aria-pressed', String(b === active)); });
+            cards.forEach(function(card) {
+                const show = active.dataset.filter === 'all' || card.dataset.area === active.dataset.filter;
+                card.hidden = !show;
+                if (show) { count++; }
+            });
+            earlier.hidden = active.dataset.filter !== 'all';
+            if (active.dataset.filter === 'all') {
+                status.textContent = 'Showing all ' + count + ' projects across ' + (buttons.length - 1) + ' research areas.';
+            } else {
+                status.textContent = active.dataset.about + ' Showing ' + count + ' of ' + cards.length + ' projects.';
+            }
+        }
+
+        function applyHash() {
+            apply(window.location.hash.slice(1) || 'all');
+            if (buttons.some(function(b) { return b.dataset.filter === window.location.hash.slice(1); })) { bar.scrollIntoView({ block: 'center' }); }
+        }
+
+        buttons.forEach(function(b) {
+            b.addEventListener('click', function() { apply(b.dataset.filter); });
+        });
+        bar.hidden = false;
+        document.getElementById('filter-label').hidden = false;
+        window.addEventListener('hashchange', applyHash);
+        applyHash();
     });
     </script>
 </body>
