@@ -55,18 +55,29 @@
             </div>
             <p class="filter-status" role="status"></p>
 
-            <ul class="project-grid">
-                <li class="project-card" data-area="teaching-accessibility" id="teaching-accessibility">
+            <div class="featured-projects">
+                <article class="featured-project featured-dark" data-area="teaching-accessibility" id="teaching-accessibility">
                     <img src="images/projects/art/accessibility-in-cs.svg" alt="" width="640" height="400">
-                    <div class="project-card-body">
-                        <p class="project-area">Teaching accessibility</p>
-                        <h2><a href="https://accessibilityeducation.github.io/index.html" target="_blank" rel="noopener noreferrer">Including Accessibility in CS<span class="sr-only"> (visit project site, opens in new tab)</span></a></h2>
-                        <p>Building accessibility into core computer science courses, one assignment at a time.</p>
-                        <ul class="project-tags" aria-label="Available for this project"><li class="news-badge">Teaching materials</li></ul>
-                        <span class="project-card-action" aria-hidden="true">Visit project site</span>
+                    <div class="featured-body">
+                        <p class="featured-label">Main project: Teaching accessibility</p>
+                        <h2>Accessibility in Computer Science Education</h2>
+                        <p>Technology works for everyone only if the people who build it know how. We create assignments, train instructors, and study how computing students learn accessibility.</p>
+                        <p class="featured-actions"><a href="project-accessibility-in-cs.html" class="featured-btn">Explore the project<span class="sr-only">: Accessibility in Computer Science Education</span></a> <a href="https://accessibilityeducation.github.io/index.html" target="_blank" rel="noopener noreferrer" class="featured-link">Get the assignments<span class="sr-only"> (opens in new tab)</span></a></p>
                     </div>
-                </li>
+                </article>
 
+                <article class="featured-project featured-light" data-area="neurodivergence-autism" id="neurodivergence-autism">
+                    <img src="images/projects/art/autism-language.svg" alt="" width="640" height="400">
+                    <div class="featured-body">
+                        <p class="featured-label">Main project: Neurodivergence and autism</p>
+                        <h2>Technology for Autistic Children’s Language and Play</h2>
+                        <p>Some autistic children learn language in whole phrases before single words. We study what they need from stories, apps, and games, so that technology fits the way they communicate and play.</p>
+                        <p class="featured-actions"><a href="project-autism-language-play.html" class="featured-btn">Explore the project<span class="sr-only">: Technology for Autistic Children’s Language and Play</span></a></p>
+                    </div>
+                </article>
+            </div>
+
+            <ul class="project-grid">
                 <li class="project-card" data-area="teaching-accessibility">
                     <img src="images/projects/art/challenging-ableism.svg" alt="" width="640" height="400">
                     <div class="project-card-body">
@@ -141,17 +152,6 @@
                         <p>Reviewing whether AI tools for computing students consider accessibility.</p>
                         <ul class="project-tags" aria-label="Available for this project"><li class="news-badge">Dataset</li></ul>
                         <span class="project-card-action" aria-hidden="true">View project</span>
-                    </div>
-                </li>
-
-                <li class="project-card" data-area="neurodivergence-autism" id="neurodivergence-autism">
-                    <img src="images/projects/art/autism-language.svg" alt="" width="640" height="400">
-                    <div class="project-card-body">
-                        <p class="project-area">Neurodivergence and autism</p>
-                        <h2><a href="https://doi.org/10.1145/3663547.3759742" target="_blank" rel="noopener noreferrer">Technology for Autistic Children’s Language and Play<span class="sr-only"> (read paper, opens in new tab)</span></a></h2>
-                        <p>A case study of how everyday technology can support one autistic child’s way of communicating.</p>
-                        
-                        <span class="project-card-action" aria-hidden="true">Read paper</span>
                     </div>
                 </li>
 
@@ -410,7 +410,7 @@
     document.addEventListener('DOMContentLoaded', function() {
         const bar = document.querySelector('.filter-bar');
         const buttons = Array.from(bar.querySelectorAll('.filter-btn'));
-        const cards = Array.from(document.querySelectorAll('.project-card'));
+        const cards = Array.from(document.querySelectorAll('.featured-project, .project-card'));
         const status = document.querySelector('.filter-status');
         const earlier = document.querySelector('.earlier-work');
 
@@ -445,5 +445,8 @@
         applyHash();
     });
     </script>
+    <!-- Counts page visits, without cookies -->
+    <script data-goatcounter="https://kindlab.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

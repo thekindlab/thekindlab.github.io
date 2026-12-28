@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Accessibility in Computer Science Education</title>
+    <link rel="icon" type="image/png" href="images/kindLogos/favicon_32x32.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <div class="branding">
+            <a href="index.html" class="logo-link">
+                <img src="images/kindLogos/KIND_SYMBOL-tiny-transparent-.png" alt="" class="logo-img">
+                <span class="logo-text">The KIND Lab</span>
+            </a>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">About</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="people.html">People</a></li>
+                <li class="dropdown">
+                    <button class="dropdown-toggle active" aria-expanded="false" aria-haspopup="true">Research</button>
+                    <ul class="dropdown-menu" role="menu">
+                        <li role="none"><a href="projects.html" role="menuitem">Projects</a></li>
+                        <li role="none"><a href="publications.html" role="menuitem">Publications</a></li>
+                        <li role="none"><a href="resources.html" role="menuitem">Resources</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <section id="intro">
+            <div class="container">
+                <h1 class="section-title">Accessibility in Computer Science Education</h1>
+                <p>Technology works for everyone only if the people who build it know how. We help computing students learn accessibility in the courses they already take.</p>
+            </div>
+        </section>
+
+        <div class="container publications-list">
+            <img class="project-hero" src="images/projects/art/accessibility-in-cs.svg" alt="Illustration of a short program that prints the word “hello” in Braille, with the five Braille letters shown below the code." width="640" height="400">
+            <p style="margin-bottom: 40px;"><a href="projects.html" class="text-link">Back to all projects</a></p>
+
+            <section class="project-section" aria-labelledby="why">
+                <h2 class="year-heading" id="why">Why It Matters</h2>
+                <p style="margin-bottom: 20px;">Banking, school, work, and health care all depend on software. When that software is not accessible, people with disabilities are shut out. Yet many computing students graduate knowing little about accessibility, because it is usually taught only in a few elective courses.</p>
+                <p>We think accessibility belongs in the courses every computing student takes, starting with the first programming class.</p>
+            </section>
+
+            <section class="project-section" aria-labelledby="what-we-do">
+                <h2 class="year-heading" id="what-we-do">What We Do</h2>
+                <h3>We create assignments that teach two things at once</h3>
+                <p>Students practice a core programming skill while they learn about accessibility. For example, they can:</p>
+                <ul class="project-people">
+                    <li>Write a program that <a href="https://accessibilityeducation.github.io/brailletranslator.html" target="_blank" rel="noopener noreferrer" class="text-link">translates text into Braille<span class="sr-only"> (opens in new tab)</span></a>.</li>
+                    <li>Build a <a href="https://accessibilityeducation.github.io/assignments/AAC/AAC.html" target="_blank" rel="noopener noreferrer" class="text-link">picture-based communication tool<span class="sr-only"> (opens in new tab)</span></a> that speaks for people who do not use speech.</li>
+                    <li>Find the <a href="https://accessibilityeducation.github.io/projectSidewalk.html" target="_blank" rel="noopener noreferrer" class="text-link">best sidewalk route<span class="sr-only"> (opens in new tab)</span></a> through a city, using accessibility data.</li>
+                </ul>
+                <h3>We train instructors</h3>
+                <p>Many instructors want to teach accessibility but never learned it themselves. We run hands-on workshops, including a summer 2026 workshop at Microsoft’s campus in Redmond, Washington, where faculty learn from accessibility professionals and plan changes to their own courses.</p>
+                <h3>We study what works</h3>
+                <p>We test our materials in real classrooms and share what we learn, including what does not work yet.</p>
+            </section>
+
+            <section class="project-section" aria-labelledby="get-started">
+                <h2 class="year-heading" id="get-started">Use Our Materials</h2>
+                <p style="margin-bottom: 20px;">Are you an instructor? The assignments are free and cover common topics such as object-oriented programming, file processing, trees, and databases.</p>
+                <p><a href="https://accessibilityeducation.github.io/index.html" target="_blank" rel="noopener noreferrer" class="pub-btn pub-btn-wide">Get the assignments<span class="sr-only"> (opens in new tab)</span></a></p>
+            </section>
+
+            <section class="project-section" aria-labelledby="studies">
+                <h2 class="year-heading" id="studies">What We Have Learned</h2>
+                <div class="pub-item">
+                    <div class="pub-details">
+                        <h3 class="pub-title">Does it matter what kind of assignment students get?</h3>
+                        <p>Yes. We compared assignments that use accessibility data with assignments that build assistive technology, with 15 instructors and 346 students. Both improved students’ knowledge and confidence, but they changed students’ attitudes toward accessibility in different ways.</p>
+                        <div class="pub-venue">ACM Transactions on Computing Education, 2027. Ezeamii, Andrew, Peterson, Barrett, Elglaly, Baker, Shinohara</div>
+                    </div>
+                    <div class="pub-buttons">
+                        <a href="https://doi.org/10.1145/3821638" target="_blank" rel="noopener noreferrer" class="pub-btn">Read paper<span class="sr-only">: Does it matter what kind of assignment students get? (opens in new tab)</span></a>
+                    </div>
+                </div>
+
+                <div class="pub-item">
+                    <div class="pub-details">
+                        <h3 class="pub-title">Can accessibility fit into core programming courses?</h3>
+                        <p>We worked with ten instructors to add accessibility assignments to their courses. Students became more familiar with accessibility and more confident putting it into practice. Their interest in working on accessibility later did not change, so there is more to do.</p>
+                        <div class="pub-venue">CHI 2024. Kuang, Bellscheidt, Pham, Shinohara, Baker, Elglaly</div>
+                    </div>
+                    <div class="pub-buttons">
+                        <a href="https://doi.org/10.1145/3613904.3642097" target="_blank" rel="noopener noreferrer" class="pub-btn">Read paper<span class="sr-only">: Can accessibility fit into core programming courses? (opens in new tab)</span></a>
+                    </div>
+                </div>
+
+                <div class="pub-item">
+                    <div class="pub-details">
+                        <h3 class="pub-title">What should every computing graduate know about accessibility?</h3>
+                        <p>We argue that accessibility deserves its own place in the computer science curriculum, and we propose topics and learning goals for it. This paper received a Best Paper Award.</p>
+                        <div class="pub-venue">SIGCSE TS 2024. Elglaly, Baker, Ross, Shinohara</div>
+                    </div>
+                    <div class="pub-buttons">
+                        <a href="https://doi.org/10.1145/3626252.3630788" target="_blank" rel="noopener noreferrer" class="pub-btn">Read paper<span class="sr-only">: What should every computing graduate know about accessibility? (opens in new tab)</span></a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="project-section" aria-labelledby="papers">
+                <h2 class="year-heading" id="papers">More Papers</h2>
+                <ul class="project-people">
+                    <li><a href="https://doi.org/10.1145/3770761.3777329" target="_blank" rel="noopener noreferrer" class="text-link">A Data-Driven Approach to Teaching Accessibility in CS<span class="sr-only"> (opens in new tab)</span></a>. SIGCSE TS 2026.</li>
+                    <li><a href="https://doi.org/10.1145/3626253.3633430" target="_blank" rel="noopener noreferrer" class="text-link">Hands-on Accessibility Teaching Training for Computer Science Instructors<span class="sr-only"> (opens in new tab)</span></a>. SIGCSE TS 2024.</li>
+                    <li><a href="https://doi.org/10.1145/3517428.3550404" target="_blank" rel="noopener noreferrer" class="text-link">Including Accessibility in Computer Science Education<span class="sr-only"> (opens in new tab)</span></a>. ASSETS 2022.</li>
+                    <li><a href="https://doi.org/10.1145/3411763.3451625" target="_blank" rel="noopener noreferrer" class="text-link">Infusing Accessibility into Programming Courses<span class="sr-only"> (opens in new tab)</span></a>. CHI 2021 Extended Abstracts.</li>
+                    <li><a href="https://doi.org/10.1145/3328778.3366843" target="_blank" rel="noopener noreferrer" class="text-link">A Systematic Analysis of Accessibility in Computing Education Research<span class="sr-only"> (opens in new tab)</span></a>. SIGCSE TS 2020.</li>
+                </ul>
+            </section>
+
+            <section class="project-section" aria-labelledby="people">
+                <h2 class="year-heading" id="people">People</h2>
+                <h3>KIND Lab</h3>
+                <ul class="project-people">
+                    <li>Yasmine Elglaly, faculty</li>
+                    <li>Jadyn Barrett, lab alum</li>
+                    <li>Selah Bellscheidt, lab alum</li>
+                    <li>Aidan Hill, lab alum</li>
+                    <li>Kale Kurtzhall, lab alum</li>
+                    <li>Abigayle Peterson, lab alum</li>
+                    <li>Di Pham, lab alum</li>
+                    <li>Dion Udokop, lab member</li>
+                </ul>
+                <h3>Collaborators</h3>
+                <ul class="project-people">
+                    <li>Sarah Andrew</li>
+                    <li>Catherine M. Baker</li>
+                    <li>Paul Ezeamii</li>
+                    <li>Lin Jia</li>
+                    <li>Emily Kuang</li>
+                    <li>Rolando Mendez</li>
+                    <li>Anne Spencer Ross</li>
+                    <li>Kristen Shinohara</li>
+                    <li>Kate Sonka</li>
+                </ul>
+            </section>
+
+            <section class="project-section" aria-labelledby="funding">
+                <h2 class="year-heading" id="funding">Funding</h2>
+                <p>Supported by the National Science Foundation.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h2>The Kind Lab</h2>
+                    <p>
+                        <strong>Komputing for INclusion & Disability</strong><br>
+                        Building accessible futures through research, design, and education.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h2>Find Us</h2>
+                    <p>
+                        <strong>Kaiser Borsari Hall 421</strong><br>
+                        (CS Department Main Office)<br>
+                        Western Washington University<br>
+                        516 High Street<br>
+                        Bellingham, WA 98225
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h2>Affiliations</h2>
+                    <div class="footer-links">
+                        <a href="https://cs.wwu.edu" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-university" aria-hidden="true"></i>
+                            WWU Computer Science
+                            <span class="sr-only">(opens in new tab)</span>
+                        </a>
+                        <a href="https://www.wwu.edu" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                            Western Washington University
+                            <span class="sr-only">(opens in new tab)</span>
+                        </a>
+                        <a href="https://github.com/thekindlab" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                            Kind Lab GitHub
+                            <span class="sr-only">(opens in new tab)</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; 2025 The KIND Lab. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+    // Skip link handler - ensures proper behavior across all environments
+    document.addEventListener('DOMContentLoaded', function() {
+        const skipLink = document.querySelector('.skip-link');
+        if (skipLink) {
+            skipLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.focus();
+                    target.scrollIntoView();
+                }
+            });
+        }
+
+        // Accessible dropdown menu handling
+        const dropdowns = document.querySelectorAll('.dropdown');
+
+        dropdowns.forEach(function(dropdown) {
+            const toggle = dropdown.querySelector('.dropdown-toggle');
+            const menu = dropdown.querySelector('.dropdown-menu');
+            const menuItems = menu.querySelectorAll('[role="menuitem"]');
+
+            function openMenu() {
+                toggle.setAttribute('aria-expanded', 'true');
+                if (menuItems.length > 0) {
+                    menuItems[0].focus();
+                }
+            }
+
+            function closeMenu() {
+                toggle.setAttribute('aria-expanded', 'false');
+                toggle.focus();
+            }
+
+            // Toggle on click - open and focus first item
+            let hovering = false;
+            dropdown.classList.add('js-menu');
+
+            toggle.addEventListener('click', function() {
+                const expanded = toggle.getAttribute('aria-expanded') === 'true';
+                if (expanded && hovering) {
+                    return; // The mouse already opened the menu
+                }
+                if (expanded) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            });
+
+            // Keyboard navigation on toggle button
+            toggle.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openMenu();
+                }
+            });
+
+            // Open and close with the mouse
+            dropdown.addEventListener('pointerenter', function(e) {
+                if (e.pointerType === 'mouse') {
+                    hovering = true;
+                    toggle.setAttribute('aria-expanded', 'true');
+                }
+            });
+
+            dropdown.addEventListener('pointerleave', function(e) {
+                if (e.pointerType === 'mouse') {
+                    hovering = false;
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Close when keyboard focus leaves the menu
+            dropdown.addEventListener('focusout', function(e) {
+                if (!hovering && e.relatedTarget && !dropdown.contains(e.relatedTarget)) {
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Escape closes the menu, however it was opened
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+                    if (menu.contains(document.activeElement)) {
+                        toggle.focus();
+                    }
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Keyboard navigation within menu
+            menu.addEventListener('keydown', function(e) {
+                const currentIndex = Array.from(menuItems).indexOf(document.activeElement);
+
+                switch(e.key) {
+                    case 'ArrowDown':
+                        e.preventDefault();
+                        const nextIndex = (currentIndex + 1) % menuItems.length;
+                        menuItems[nextIndex].focus();
+                        break;
+                    case 'ArrowUp':
+                        e.preventDefault();
+                        const prevIndex = (currentIndex - 1 + menuItems.length) % menuItems.length;
+                        menuItems[prevIndex].focus();
+                        break;
+                    case 'Home':
+                        e.preventDefault();
+                        menuItems[0].focus();
+                        break;
+                    case 'End':
+                        e.preventDefault();
+                        menuItems[menuItems.length - 1].focus();
+                        break;
+                    case 'Tab':
+                        toggle.setAttribute('aria-expanded', 'false');
+                        break;
+                }
+            });
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(e) {
+            dropdowns.forEach(function(dropdown) {
+                if (!dropdown.contains(e.target)) {
+                    dropdown.querySelector('.dropdown-toggle').setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    });
+    </script>
+    <!-- Counts page visits, without cookies -->
+    <script data-goatcounter="https://kindlab.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
