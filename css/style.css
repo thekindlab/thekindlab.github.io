@@ -6,7 +6,8 @@
 :root {
     /* Brand Colors */
     --primary-color: #1F3A5F;      /* Deep navy for headings and footer */
-    --accent-color: #6e9134;       /* Leaf green for links and buttons (WCAG AA compliant) */
+    --accent-color: #6e9134;       /* Leaf green for borders and focus rings; too light for text (3.6:1 on white) */
+    --accent-dark: #4d6623;        /* Dark green for text and hover states (WCAG AA) */
 
     /* Text Colors */
     --text-color: #333333;         /* Main body text - WCAG AA compliant */
@@ -29,7 +30,7 @@
 
 /* Custom text selection highlight color */
 ::selection {
-    background: var(--accent-color);
+    background: var(--accent-dark);
     color: #fff;
 }
 
@@ -58,6 +59,7 @@ a {
     color: inherit;
     transition: all 0.2s ease;
 }
+
 /* Links inside body text */
 .text-link {
     color: var(--primary-color);
@@ -260,6 +262,13 @@ button:focus,
     outline-offset: 2px;
 }
 
+/* Larger click and touch area for menu items */
+.nav-links > li > a,
+.nav-links > li > span.active,
+.nav-links > li > .dropdown-toggle {
+    padding: 6px 0;
+}
+
 /* Dropdown menu container */
 .dropdown {
     position: relative;
@@ -277,9 +286,10 @@ button:focus,
     z-index: 1000;
 }
 
-/* Show dropdown on hover and keyboard focus */
-.dropdown:hover .dropdown-menu,
-.dropdown:focus-within .dropdown-menu {
+/* Show the dropdown when it is expanded. The first two rules are a fallback without JavaScript. */
+.dropdown:not(.js-menu):hover .dropdown-menu,
+.dropdown:not(.js-menu):focus-within .dropdown-menu,
+.dropdown-toggle[aria-expanded="true"] + .dropdown-menu {
     display: block;
 }
 
@@ -299,7 +309,7 @@ button:focus,
 
 /* Active state for dropdown items */
 .dropdown-menu li span.active {
-    color: var(--accent-color);
+    color: var(--accent-dark);
     background: transparent;
 }
 
@@ -323,6 +333,48 @@ button:focus,
 .contact-icon i {
     font-size: 3.5rem;
     color: var(--accent-color);
+}
+
+/* Two contact cards, side by side on wide screens */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 30px;
+}
+
+.mv-card.contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: none;
+    margin: 0;
+    text-align: left;
+}
+
+.mv-card.contact-card > p {
+    margin: 0;
+}
+
+.mv-card.contact-invite {
+    margin-bottom: 30px;
+}
+
+.mv-card.contact-invite > p + p {
+    margin-top: 16px;
+}
+
+.contact-card ul {
+    list-style: disc;
+    padding-left: 22px;
+    margin: 14px 0 28px;
+}
+
+.contact-card li {
+    margin-bottom: 8px;
+}
+
+.contact-card .pub-btn {
+    margin-top: auto;
 }
 
 /* Contact card description */
@@ -490,8 +542,8 @@ button:focus,
 }
 
 .news-item a:hover {
-    color: var(--accent-color);
-    border-bottom: 1px solid var(--accent-color);
+    color: var(--accent-dark);
+    border-bottom: 1px solid var(--accent-dark);
 }
 
 /* Category badge (e.g., "Award", "Grant") */
@@ -710,8 +762,8 @@ button:focus,
 
 /* Lift effect with color change on hover */
 .pub-btn:hover {
-    background-color: var(--accent-color);
-    border-color: var(--accent-color);
+    background-color: var(--accent-dark);
+    border-color: var(--accent-dark);
     color: #fff;
     transform: translateY(-2px);
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
@@ -777,7 +829,7 @@ footer {
 }
 
 .footer-links a:hover {
-    color: var(--accent-color);
+    color: #b9d65a;
     transform: translateY(-3px);
 }
 
@@ -977,5 +1029,227 @@ footer {
 
     .footer-bottom {
         padding: var(--container-padding-mobile);
+    }
+}
+
+/* ==========================================================================
+   PROJECT PAGES
+   ========================================================================== */
+
+/* Tags showing what a project offers (papers, dataset, prototype) */
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.project-tags .news-badge {
+    margin-bottom: 0;
+}
+
+/* Sections on a single project's page */
+.project-section {
+    padding: 0 0 60px;
+}
+
+.project-section h3 {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    margin: 20px 0 8px;
+}
+
+.project-people {
+    list-style: disc;
+    padding-left: 22px;
+}
+
+/* Card grid for projects and resources */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.project-card,
+.resource-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-color);
+    border: 1px solid var(--border-medium);
+    border-radius: 14px;
+    overflow: hidden;
+    scroll-margin-top: 200px;
+}
+
+.project-card[hidden],
+.filter-bar[hidden] {
+    display: none;
+}
+
+.project-card img,
+.resource-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
+}
+
+.project-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px;
+}
+
+.project-card h2,
+.resource-card h3 {
+    font-size: 1.1rem;
+    line-height: 1.35;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+
+.project-area {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4d6623;
+    margin-bottom: 4px;
+}
+
+/* The title link covers the whole project card */
+.project-card h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* Keep the card text above the link so that it can be selected */
+.project-card-body > p,
+.project-card .project-tags {
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+}
+
+.project-card h2 a:focus {
+    outline: none;
+}
+
+.project-card:focus-within {
+    outline: 3px solid #4d6623;
+    outline-offset: 3px;
+}
+
+.project-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.project-card-action {
+    margin-top: auto;
+    padding-top: 16px;
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* Filter buttons and jump links */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.filter-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    background: var(--bg-color);
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    border-radius: 999px;
+    font: 600 0.95rem var(--font-main);
+    cursor: pointer;
+}
+
+.filter-btn:hover {
+    background: var(--bg-secondary);
+}
+
+.filter-btn[aria-pressed="true"] {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.filter-label {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.filter-status {
+    text-align: center;
+    max-width: 700px;
+    margin: 20px auto 0;
+}
+
+.resource-group {
+    padding: 60px 0 0;
+    scroll-margin-top: 90px;
+}
+
+.resource-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+/* Completed projects, listed below the project cards */
+.earlier-work li {
+    list-style: none;
+    margin-bottom: 14px;
+}
+
+/* Illustration at the top of a project page */
+.project-hero {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    margin: 0 auto 50px;
+    border-radius: 14px;
+}
+
+/* Compact project cards on phones: small picture beside the text */
+@media (max-width: 600px) {
+    .project-grid {
+        gap: 16px;
+    }
+
+    .project-card {
+        flex-direction: row;
+    }
+
+    .project-card img {
+        width: 104px;
+        height: auto;
+        flex-shrink: 0;
+        align-self: flex-start;
+        margin: 18px 0 0 14px;
+        border-radius: 8px;
+    }
+
+    .project-card-body {
+        padding: 14px 16px;
+    }
+
+    .project-card-action {
+        padding-top: 10px;
     }
 }
